@@ -1,0 +1,55 @@
+services:
+  larry:
+    build: .
+    container_name: larry
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - HOME=/home/node
+      - NODE_ENV=production
+      - TERM=xterm-256color
+      - OPENCLAW_GATEWAY_BIND=lan
+      - OPENCLAW_GATEWAY_PORT=18795
+      - OPENCLAW_GATEWAY_TOKEN=${LARRY_GATEWAY_TOKEN}
+      - XDG_CONFIG_HOME=/home/node/.config
+      - DISPLAY=:99
+      - CHROME_PATH=/usr/bin/chromium
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+    volumes:
+      - ./data/config:/home/node/.openclaw
+      - ./data/workspace:/home/node/.openclaw/workspace
+      - ./extensions/larry-legal:/app/extensions/larry-legal
+      - ./extensions/larry-research:/app/extensions/larry-research
+      - ./extensions/larry-docket:/app/extensions/larry-docket
+      - ./extensions/larry-intake:/app/extensions/larry-intake
+      - ./extensions/larry-drafting:/app/extensions/larry-drafting
+      - ./extensions/larry-docreview:/app/extensions/larry-docreview
+      - ./extensions/larry-billing:/app/extensions/larry-billing
+      - ./extensions/larry-a2j:/app/extensions/larry-a2j
+      - ./extensions/larry-feedback:/app/extensions/larry-feedback
+      - ./extensions/larry-reference:/app/extensions/larry-reference
+      - ./extensions/larry-rewriter:/app/extensions/larry-rewriter
+      - ./extensions/larry-location:/app/extensions/larry-location
+      - ./gog:/usr/local/bin/gog
+    ports:
+      - "0.0.0.0:18795:18795"
+    networks:
+      - openclaw-net
+    command:
+      [
+        "node", "dist/index.js", "gateway",
+        "--bind", "lan",
+        "--port", "18795",
+        "--allow-unconfigured",
+      ]
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G
+
+networks:
+  openclaw-net:
+    external: true

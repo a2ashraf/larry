@@ -1,0 +1,10 @@
+{
+  "id": "larry-a2j",
+  "name": "Larry Access to Justice Tools",
+  "description": "Plain language legal explanations, self-representation guides, legal aid screening, clinic directory, and legal term translation",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

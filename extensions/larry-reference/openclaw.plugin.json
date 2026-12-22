@@ -1,0 +1,10 @@
+{
+  "id": "larry-reference",
+  "name": "Larry Reference Library",
+  "description": "Reference document library — ingest, search, and cite uploaded legal documents alongside primary research",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

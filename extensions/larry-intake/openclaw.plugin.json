@@ -1,0 +1,10 @@
+{
+  "id": "larry-intake",
+  "name": "Larry Intake Tools",
+  "description": "Client intake, conflict checking, urgency triage, retainer generation, and referral directory",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

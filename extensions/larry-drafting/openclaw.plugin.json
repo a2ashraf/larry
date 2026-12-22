@@ -1,0 +1,10 @@
+{
+  "id": "larry-drafting",
+  "name": "Larry Drafting Tools",
+  "description": "Enhanced document drafting — Small Claims forms, affidavits, motion records, factums, wills, employment letters, DOCX export",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

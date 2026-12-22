@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+data/config/openclaw.json
+data/workspace/People/
+node_modules/
+.next/
+.DS_Store
+*.tsbuildinfo

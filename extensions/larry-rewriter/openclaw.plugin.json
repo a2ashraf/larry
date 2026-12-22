@@ -1,0 +1,36 @@
+{
+  "id": "larry-rewriter",
+  "name": "Legal Query Rewriter",
+  "description": "Rewrites casual legal questions into structured research queries using 7 legal analysis principles",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "model": {
+        "type": "string",
+        "description": "Anthropic model for rewriting",
+        "default": "claude-sonnet-4-6"
+      },
+      "maxTokens": {
+        "type": "number",
+        "description": "Max output tokens for rewriter",
+        "default": 600
+      },
+      "minInputLength": {
+        "type": "number",
+        "description": "Skip rewriting for messages shorter than this",
+        "default": 20
+      },
+      "maxInputLength": {
+        "type": "number",
+        "description": "Skip rewriting for messages longer than this (likely already structured)",
+        "default": 3000
+      },
+      "timeoutMs": {
+        "type": "number",
+        "description": "API call timeout in milliseconds",
+        "default": 15000
+      }
+    }
+  }
+}

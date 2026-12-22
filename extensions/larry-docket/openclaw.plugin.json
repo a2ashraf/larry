@@ -1,0 +1,10 @@
+{
+  "id": "larry-docket",
+  "name": "Larry Docket Tools",
+  "description": "Court deadlines, RCP date calculator, filing checklists, and Ontario court directory",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

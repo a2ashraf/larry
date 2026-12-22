@@ -1,0 +1,243 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-6",
+        "fallbacks": [
+          "google/gemini-2.5-flash",
+          "deepseek/deepseek-chat"
+        ]
+      },
+      "models": {
+        "anthropic/claude-sonnet-4-6": {
+          "alias": "sonnet"
+        },
+        "anthropic/claude-opus-4-6": {
+          "alias": "opus"
+        },
+        "google/gemini-2.5-flash": {},
+        "google/gemini-2.5-pro": {},
+        "google/gemini-3.1-pro-preview": {},
+        "deepseek/deepseek-chat": {},
+        "ollama/qwen3:32b": {}
+      },
+      "memorySearch": {
+        "enabled": true,
+        "sources": [
+          "memory",
+          "sessions"
+        ],
+        "provider": "gemini",
+        "model": "gemini-embedding-001",
+        "sync": {
+          "onSessionStart": true,
+          "watch": true
+        },
+        "query": {
+          "hybrid": {
+            "enabled": true,
+            "vectorWeight": 0.7,
+            "textWeight": 0.3,
+            "candidateMultiplier": 4
+          }
+        },
+        "store": {
+          "vector": {
+            "enabled": true
+          }
+        },
+        "experimental": {
+          "sessionMemory": true
+        }
+      }
+    }
+  },
+  "models": {
+    "providers": {
+      "google": {
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+        "api": "google-generative-ai",
+        "models": [
+          {
+            "id": "REDACTED",
+            "name": "google/gemini-2.5-flash",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 8192
+          },
+          {
+            "id": "REDACTED",
+            "name": "google/gemini-2.5-pro",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "REDACTED",
+            "name": "google/gemini-3.1-pro-preview",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 65536
+          }
+        ]
+      },
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com/v1",
+        "api": "openai-completions",
+        "apiKey": "REDACTED",
+        "models": [
+          {
+            "id": "REDACTED",
+            "name": "deepseek/deepseek-chat",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 8192
+          }
+        ]
+      },
+      "ollama": {
+        "baseUrl": "http://<TAILSCALE_IP>:11434/v1",
+        "api": "openai-completions",
+        "apiKey": "ollama",
+        "models": [
+          {
+            "id": "REDACTED",
+            "name": "ollama/qwen3:32b",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 40000,
+            "maxTokens": 8192
+          },
+          {
+            "id": "REDACTED",
+            "name": "ollama/qwen3:8b",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 40000,
+            "maxTokens": 8192
+          },
+          {
+            "id": "REDACTED",
+            "name": "ollama/devstral:24b",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        93313190
+      ],
+      "groupPolicy": "allowlist",
+      "streaming": "partial"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "telegram": {
+        "enabled": true
+      },
+      "larry-legal": {
+        "enabled": true
+      },
+      "larry-research": {
+        "enabled": true
+      },
+      "larry-docket": {
+        "enabled": true
+      },
+      "larry-intake": {
+        "enabled": true
+      },
+      "larry-drafting": {
+        "enabled": true
+      },
+      "larry-docreview": {
+        "enabled": true
+      },
+      "larry-billing": {
+        "enabled": true
+      },
+      "larry-a2j": {
+        "enabled": true
+      },
+      "larry-feedback": {
+        "enabled": true
+      },
+      "larry-reference": {
+        "enabled": true
+      }
+    }
+  },
+  "tools": {
+    "web": {
+      "search": {
+        "enabled": true,
+        "provider": "brave"
+      }
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true
+  },
+  "gateway": {
+    "mode": "local",
+    "controlUi": {
+      "dangerouslyAllowHostHeaderOriginFallback": true
+    }
+  }
+}

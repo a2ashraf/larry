@@ -1,0 +1,10 @@
+{
+  "id": "larry-research",
+  "name": "Larry Research Tools",
+  "description": "Enhanced legal research tools — legislation search, IRAC memos, precedent similarity, headnotes, legislation tracking, jurisdiction comparison",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

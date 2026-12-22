@@ -1,0 +1,10 @@
+{
+  "id": "larry-feedback",
+  "name": "Larry Feedback",
+  "description": "User feedback collection — prompts after 15 min of usage, once per day, emails feedback to admin",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

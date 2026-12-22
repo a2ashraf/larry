@@ -1,0 +1,10 @@
+{
+  "id": "larry-docreview",
+  "name": "Larry Document Review Tools",
+  "description": "PDF extraction, clause identification, version diffing, playbook checking, privilege logging, Bates numbering, and eDiscovery triage",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "larry-location",
+  "name": "Larry Location Tools",
+  "description": "Ontario Collision Reporting Centre finder with distance-based lookup by coordinates or city name",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

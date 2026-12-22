@@ -1,0 +1,20 @@
+{
+  "id": "larry-legal",
+  "name": "Larry Legal Tools",
+  "description": "Canadian legal research, drafting, intake triage, and matter management tools for Ontario law",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "canliiApiKey": {
+        "type": "string",
+        "description": "CanLII API key for case law search (optional — falls back to web scraping)"
+      },
+      "defaultJurisdiction": {
+        "type": "string",
+        "description": "Default jurisdiction code",
+        "default": "ON"
+      }
+    }
+  }
+}

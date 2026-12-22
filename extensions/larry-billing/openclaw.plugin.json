@@ -1,0 +1,10 @@
+{
+  "id": "larry-billing",
+  "name": "Larry Billing Tools",
+  "description": "Time tracking, billing classification, invoice generation, trust ledger management, and billing analytics",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

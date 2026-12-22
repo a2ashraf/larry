@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   }
 
   // 7. Forward to Larry gateway
-  const gatewayUrl = process.env.LARRY_GATEWAY_URL || "http://178.156.203.79:18795";
+  const gatewayUrl = process.env.LARRY_GATEWAY_URL || "http://127.0.0.1:18795";
   const gatewayToken = process.env.LARRY_GATEWAY_TOKEN;
 
   if (!gatewayToken) {

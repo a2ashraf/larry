@@ -37,7 +37,7 @@ Larry has **46 registered tools** across **10 active extensions** (2 disabled) p
 | **VPS** | Hetzner CX32 (4 vCPU, 8GB RAM, 150GB disk) |
 | **OS** | Ubuntu 24.04 |
 | **Tailscale IP** | `<TAILSCALE_IP>` |
-| **Public IP** | `178.156.203.79` (avoid — use Tailscale) |
+| **Public IP** | `<VPS_PUBLIC_IP>` (avoid — use Tailscale) |
 | **SSH user** | `openclaw` |
 | **Larry base dir** | `/home/openclaw/larry/` |
 
@@ -310,7 +310,7 @@ Use the local script to add a phone number to the allowlist and restart Larry in
 - Automatically restarts the container after updating the config
 - Run with no arguments to see the current allowlist
 
-Script location: `/Users/ahsan/Documents/WORK/execugent/larry-add-whatsapp-user.sh`
+Script location: `scripts/larry-add-whatsapp-user.sh`
 
 ## Extensions (10 active + 2 disabled, 46 active tools + 1 hook)
 
@@ -403,7 +403,7 @@ Collision Reporting Centre finder (added 2026-03-25).
 - 48 cities in coordinate lookup map for city-name fallback
 - Haversine distance calculation, returns nearest 3-5 sorted by distance
 - Includes 24-hour CRC reporting obligation reminder
-- **Local source:** `/Users/ahsan/Documents/WORK/clawbot/larry/extensions/larry-location/`
+- **Local source:** `./extensions/larry-location/`
 
 ### larry-rewriter (1 hook)
 Dual-mode query rewriter — `before_prompt_build` hook (added 2026-03-19, updated 2026-03-25 for civilian mode, 2026-03-31 switched to Gemini Flash).
@@ -416,7 +416,7 @@ Dual-mode query rewriter — `before_prompt_build` hook (added 2026-03-19, updat
 - Skip logic: messages < 20 chars, > 3000 chars, commands (`/`), short follow-ups (including "10-4", "copy", "roger"), already-structured text (IRAC headings, citations + section refs), **heartbeat/system messages** (prevents wasted API calls on cron)
 - Graceful degradation: on any API failure, original query passes through unchanged
 - Config: `model` (gemini-2.5-flash), `maxTokens` (600), `minInputLength` (20), `maxInputLength` (3000), `timeoutMs` (10000)
-- **Local source:** `/Users/ahsan/Documents/WORK/execugent/larry-rewriter/`
+- **Local source:** `./`
 
 ## MCP Servers (External Tool Providers)
 
@@ -646,7 +646,7 @@ Downloaded from e-Laws (`https://www.ontario.ca/laws/docs/[slug]_e.doc`), conver
 
 **Source hierarchy:** Library files (first) → CanLII (second, for case law) → A2AJ MCP (third)
 
-**Download script:** `/Users/ahsan/Documents/WORK/execugent/scripts/download-ontario-statutes.py` (RSO 1990) and `download-post1990-statutes.py` (SO 1991-2026, runs slowly to avoid rate limiting)
+**Download script:** `scripts/download-ontario-statutes.py` (RSO 1990) and `download-post1990-statutes.py` (SO 1991-2026, runs slowly to avoid rate limiting)
 
 ## Web Chat & Gateway API
 
@@ -656,11 +656,11 @@ Larry's OpenClaw gateway exposes an **OpenAI-compatible REST API** for web chat 
 
 | Field | Value |
 |-------|-------|
-| **Endpoint** | `POST http://178.156.203.79:18795/v1/chat/completions` |
+| **Endpoint** | `POST http://<VPS_PUBLIC_IP>:18795/v1/chat/completions` |
 | **Auth** | `Authorization: Bearer <LARRY_GATEWAY_TOKEN>` |
 | **Port** | `18795` (publicly accessible via UFW) |
 | **Streaming** | SSE (Server-Sent Events), standard OpenAI `chat.completion.chunk` format |
-| **Health check** | `GET http://178.156.203.79:18795/health` → `{"ok":true,"status":"live"}` |
+| **Health check** | `GET http://<VPS_PUBLIC_IP>:18795/health` → `{"ok":true,"status":"live"}` |
 
 Request format:
 ```json
@@ -685,7 +685,7 @@ Enabled via `gateway.http.endpoints.chatCompletions.enabled: true` in `openclaw.
 | **Rate limiting** | 20 queries/day per user, +20 on request (max 40/day) |
 | **Bot detection** | Honeypot field, IP-based secondary limit |
 | **Notifications** | Admin emailed on rate limit hit and extension requests |
-| **Source** | `/Users/ahsan/Documents/WORK/execugent/larry-website/` |
+| **Source** | `website/` |
 
 #### Vercel Environment Variables
 | Variable | Purpose |
@@ -694,7 +694,7 @@ Enabled via `gateway.http.endpoints.chatCompletions.enabled: true` in `openclaw.
 | `AUTH_GOOGLE_SECRET` | Google OAuth client secret |
 | `AUTH_SECRET` | NextAuth session signing key |
 | `AUTH_URL` | Canonical URL (`https://larry-website-bay.vercel.app`) |
-| `LARRY_GATEWAY_URL` | `http://178.156.203.79:18795` |
+| `LARRY_GATEWAY_URL` | `http://<VPS_PUBLIC_IP>:18795` |
 | `LARRY_GATEWAY_TOKEN` | OpenClaw gateway auth token |
 
 #### Website Pages
@@ -825,10 +825,10 @@ docker logs larry 2>&1 | grep rewriter
 
 ## Local Development Workflow
 
-Extension source lives locally at `/Users/ahsan/Documents/WORK/execugent/` (rewriter, location) and `/Users/ahsan/Documents/WORK/clawbot/larry/extensions/` (all others). Transferred to the VPS via tar pipe. The workflow is:
+Extension source lives locally at `./` (rewriter, location) and `./extensions/` (all others). Transferred to the VPS via tar pipe. The workflow is:
 
 1. Edit extension files locally
-2. Transfer: `tar -cf - -C /Users/ahsan/Documents/WORK/execugent <extension-dir> | ssh -o IdentitiesOnly=yes -i ~/.ssh/<SSH_KEY> openclaw@<TAILSCALE_IP> "tar -xf - -C /home/openclaw/larry/extensions/"`
+2. Transfer: `tar -cf - -C ./ <extension-dir> | ssh -o IdentitiesOnly=yes -i ~/.ssh/<SSH_KEY> openclaw@<TAILSCALE_IP> "tar -xf - -C /home/openclaw/larry/extensions/"`
 3. If new extension: add volume mount to `docker-compose.yml` and plugin entry to `openclaw.json`
 4. Rebuild: `ssh ... "cd /home/openclaw/larry && docker compose down && docker compose up -d --build"`
 5. Verify: `ssh ... "docker logs larry 2>&1 | grep '<name>'"`

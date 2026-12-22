@@ -166,15 +166,15 @@ All keys stored in `~/larry/.env` on the server:
 
 | Directory | Purpose |
 |-----------|---------|
-| `/Users/ahsan/Documents/WORK/clawbot/larry/` | All deployment files |
-| `/Users/ahsan/Documents/WORK/clawbot/larry/Dockerfile` | Docker image definition |
-| `/Users/ahsan/Documents/WORK/clawbot/larry/docker-compose.yml` | Compose config |
-| `/Users/ahsan/Documents/WORK/clawbot/larry/.env` | Env template (keys filled on server) |
-| `/Users/ahsan/Documents/WORK/clawbot/larry/data/config/openclaw.json` | Agent config |
-| `/Users/ahsan/Documents/WORK/clawbot/larry/data/workspace/SOUL.md` | Senior Associate persona |
-| `/Users/ahsan/Documents/WORK/clawbot/larry/data/workspace/MEMORY.md` | Knowledge index |
-| `/Users/ahsan/Documents/WORK/clawbot/larry/data/workspace/HEARTBEAT.md` | Proactive schedule |
-| `/Users/ahsan/Documents/WORK/clawbot/larry/extensions/larry-legal/` | Custom legal tools extension |
+| `./` | All deployment files |
+| `./Dockerfile` | Docker image definition |
+| `./docker-compose.yml` | Compose config |
+| `./.env` | Env template (keys filled on server) |
+| `./data/config/openclaw.json` | Agent config |
+| `./data/workspace/SOUL.md` | Senior Associate persona |
+| `./data/workspace/MEMORY.md` | Knowledge index |
+| `./data/workspace/HEARTBEAT.md` | Proactive schedule |
+| `./extensions/larry-legal/` | Custom legal tools extension |
 
 ## Differences from Other Bots
 
